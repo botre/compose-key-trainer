@@ -30,7 +30,6 @@ body {
 }
 
 .sidebar {
-  /* 200px of content plus the 20px padding each side. */
   flex: 0 0 240px;
   background-color: white;
   padding: 20px;

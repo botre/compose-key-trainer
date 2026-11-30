@@ -181,7 +181,6 @@ const formatSequence = (sequence: string[]) => (
 function App() {
   const successSoundRef = useRef<HTMLAudioElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-  // True while a compose-key / IME sequence is mid-flight.
   const isComposingRef = useRef(false);
   // The value committed by the last composition, used to drop the trailing
   // change event some browsers fire right after `compositionend`.
@@ -217,7 +216,6 @@ function App() {
     }
   }, [currentIndex, shuffledSymbols]);
 
-  // Reset per-card UI state whenever the symbol changes.
   useEffect(() => {
     setIsWrong(false);
     inputRef.current?.focus();
@@ -237,7 +235,6 @@ function App() {
     return () => clearInterval(timerInterval);
   }, [currentIndex, shuffledSymbols.length, gameMode]);
 
-  // When the challenge timer runs out, reset the streak and move on.
   useEffect(() => {
     if (
       gameMode === "challenge" &&
