@@ -15,6 +15,14 @@ work keeps, mostly for phones and touch screens.
   since a keyboard that changes the typed character marks a right answer
   wrong. A new text field that takes exact characters does the same.
 
+## Colours
+
+- Every colour, and the card radius, is a custom property in the `:root`
+  block at the top of `src/index.css`. A rule names a token rather than a hex
+  value, and a new colour is added there first.
+- The timer bar is the exception: its colour is computed from the time left,
+  inline in `src/App.tsx`.
+
 ## Touch targets
 
 - On a coarse pointer every `button` and `label` is at least 44px tall, from

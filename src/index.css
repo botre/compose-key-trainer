@@ -6,6 +6,20 @@
   box-sizing: border-box;
 }
 
+:root {
+  --color-page: #f5f5f7;
+  --color-surface: white;
+  --color-field: #f7f7f7;
+  --color-border: #e5e5e5;
+  --color-divider: #eee;
+  --color-text: #4b4b4b;
+  --color-text-muted: #777;
+  --color-accent: #1cb0f6;
+  --color-accent-hover: #0c96d9;
+  --color-error: #ff4b4b;
+  --radius-card: 16px;
+}
+
 body {
   font-family:
     system-ui,
@@ -19,7 +33,7 @@ body {
   margin: 0;
   padding: 40px 20px 20px;
   min-height: 100vh;
-  background-color: #f5f5f7;
+  background-color: var(--color-page);
 }
 
 .app-container {
@@ -31,16 +45,16 @@ body {
 
 .sidebar {
   flex: 0 0 240px;
-  background-color: white;
+  background-color: var(--color-surface);
   padding: 20px;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
 }
 
 .sidebar h3 {
   margin-top: 0;
   padding-bottom: 10px;
-  border-bottom: 1px solid #eee;
-  color: #4b4b4b;
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text);
 }
 
 .deck-option {
@@ -52,7 +66,7 @@ body {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  color: #4b4b4b;
+  color: var(--color-text);
   font-size: 0.95rem;
 }
 
@@ -62,7 +76,7 @@ body {
   flex-shrink: 0;
   width: 14px;
   height: 14px;
-  accent-color: #1cb0f6;
+  accent-color: var(--color-accent);
   opacity: 0.8;
   cursor: pointer;
   border-radius: 3px;
@@ -77,7 +91,7 @@ body {
 
 .mode-label {
   font-size: 0.95rem;
-  color: #4b4b4b;
+  color: var(--color-text);
   margin-bottom: 8px;
   font-weight: normal;
 }
@@ -91,7 +105,7 @@ body {
   padding: 0;
   border: none;
   background: none;
-  color: #1cb0f6;
+  color: var(--color-accent);
   font-family: inherit;
   font-size: 0.9rem;
   text-decoration: none;
@@ -100,7 +114,7 @@ body {
 }
 
 .mode-switch-link:hover {
-  color: #0c96d9;
+  color: var(--color-accent-hover);
   text-decoration: underline;
 }
 
@@ -108,34 +122,34 @@ body {
   flex: 1;
   text-align: center;
   padding: 50px;
-  background-color: white;
-  border-radius: 16px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
 }
 
 .streak {
   font-size: 1.4rem;
   font-weight: bold;
-  color: #4b4b4b;
+  color: var(--color-text);
   margin-bottom: 20px;
 }
 
 .character {
   font-size: 8rem;
   margin-bottom: 30px;
-  color: #1cb0f6;
+  color: var(--color-accent);
 }
 
 .key {
   display: inline-block;
   padding: 10px 16px;
-  background-color: #f7f7f7;
-  border: 2px solid #e5e5e5;
+  background-color: var(--color-field);
+  border: 2px solid var(--color-border);
   border-radius: 8px;
   margin: 0 8px;
   font-family: monospace;
   font-weight: bold;
   font-size: 1.4rem;
-  color: #4b4b4b;
+  color: var(--color-text);
   transition: all 0.1s ease;
 }
 
@@ -151,36 +165,36 @@ body {
 .sequence {
   margin: 30px 0;
   font-size: 1.6rem;
-  color: #4b4b4b;
+  color: var(--color-text);
 }
 
 input {
   padding: 16px;
   font-size: 1.6rem;
-  border: 2px solid #e5e5e5;
+  border: 2px solid var(--color-border);
   border-radius: 12px;
   width: 70%;
   max-width: 400px;
   margin: 40px auto 0;
   text-align: center;
   display: block;
-  background-color: #f7f7f7;
+  background-color: var(--color-field);
   transition: all 0.2s ease;
 }
 
 input:focus {
   outline: none;
-  border-color: #1cb0f6;
-  background-color: white;
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
 }
 
 input.input-wrong {
-  border-color: #ff4b4b;
+  border-color: var(--color-error);
   animation: shake 0.3s ease;
 }
 
 input.input-wrong:focus {
-  border-color: #ff4b4b;
+  border-color: var(--color-error);
 }
 
 @keyframes shake {
@@ -198,7 +212,7 @@ input.input-wrong:focus {
 
 .empty-state {
   font-size: 1.2rem;
-  color: #777;
+  color: var(--color-text-muted);
   padding: 60px 0;
 }
 
@@ -206,7 +220,7 @@ input.input-wrong:focus {
   width: 70%;
   max-width: 400px;
   height: 10px;
-  background-color: #e5e5e5;
+  background-color: var(--color-border);
   border-radius: 5px;
   margin: 20px auto;
   overflow: hidden;
